@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Tiketi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .header a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        .page-title {
+            text-align: center;
+            margin: 40px 0;
+            color: #2c3e50;
+        }
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .event-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+        .event-banner {
+            width: 100%;
+            height: 200px;
+            background-color: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3em;
+        }
+        .event-content {
+            padding: 20px;
+        }
+        .event-title {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .event-venue {
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        .event-date {
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .event-description {
+            color: #34495e;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .no-events {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>🎫 Tiketi</h1>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/events/">Events</a>
+                <a href="/admin/">Admin</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 class="page-title">Upcoming Events</h1>
+        
+        {% if events %}
+            <div class="events-grid">
+                {% for event in events %}
+                    <div class="event-card">
+                        {% if event.banner %}
+                            <div class="event-banner" style="background-image: url('{{ event.banner.url }}'); background-size: cover; background-position: center;">
+                            </div>
+                        {% else %}
+                            <div class="event-banner">
+                                🎪
+                            </div>
+                        {% endif %}
+                        <div class="event-content">
+                            <h2 class="event-title">{{ event.title }}</h2>
+                            <p class="event-venue">📍 {{ event.venue }}</p>
+                            <p class="event-date">📅 {{ event.date|date:"F d, Y - g:i A" }}</p>
+                            <p class="event-description">{{ event.description|truncatewords:30 }}</p>
+                            <a href="#" class="btn">View Details & Buy Tickets</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-events">
+                <p>No events are currently available.</p>
+                <p>Check back soon for exciting events!</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
